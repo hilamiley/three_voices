@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Voices — June 27, 2026</title>
+<style>
+  :root {
+    --bg: #f4f3f0;
+    --parchment: #5a5a62;
+    --parchment-dim: #000000;
+    --gold: #9a7327;
+    --hebrew: #5d7252;
+    --nt: #8a5252;
+    --quran: #2f6b6b;
+    --hairline: rgba(0, 0, 0, 0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--parchment);
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .masthead {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .masthead .date {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .masthead h1 {
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    margin: 10px 0 6px;
+    font-style: italic;
+  }
+
+  .masthead .sub {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    color: var(--parchment-dim);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 14px auto 0;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 32px 0 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .tab-btn {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: none;
+    border: none;
+    color: var(--parchment-dim);
+    padding: 12px 18px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+  }
+
+  .tab-btn:hover { color: var(--parchment); }
+
+  .tab-btn.active { color: var(--gold); }
+
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .throughline {
+    margin: 36px 0 44px;
+    padding: 18px 22px;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--parchment-dim);
+  }
+
+  .throughline strong {
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 10.5px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .thread {
+    position: relative;
+  }
+
+  .thread::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--hebrew), var(--nt), var(--quran));
+    opacity: 0.5;
+  }
+
+  .card {
+    position: relative;
+    padding: 28px 0 28px 32px;
+    margin-bottom: 4px;
+  }
+
+  .card:not(:last-child) {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 34px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  .card.hebrew { --accent: var(--hebrew); }
+  .card.nt { --accent: var(--nt); }
+  .card.quran { --accent: var(--quran); }
+
+  .source-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .verse {
+    font-size: 22px;
+    line-height: 1.45;
+    font-style: italic;
+    color: var(--parchment);
+    margin-bottom: 12px;
+  }
+
+  .citation {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    color: var(--parchment-dim);
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+  }
+
+  .why {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--parchment-dim);
+    border-left: 2px solid var(--hairline);
+    padding-left: 14px;
+  }
+
+  .why span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--parchment-dim);
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 480px) {
+    .verse { font-size: 19px; }
+    .masthead h1 { font-size: 30px; }
+    .card { padding-left: 24px; }
+    .tab-btn { padding: 12px 12px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="date">Sunday, June 28, 2026</div>
+    <h1>Three Voices</h1>
+    <p class="sub">One day's news, read against three ancient witnesses to the same human trouble.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Choose location">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-israel" id="tab-israel" onclick="showTab('israel')">Israel</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-us" id="tab-us" onclick="showTab('us')">United States</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-europe" id="tab-europe" onclick="showTab('europe')">Europe</button>
+  </div>
+
+  <!-- ISRAEL -->
+  <div class="panel active" id="panel-israel" role="tabpanel" aria-labelledby="tab-israel">
+
+    <div class="throughline">
+      <strong>Today's headline — Israel</strong>
+      Israel is holding firm on its own terms in Lebanon: Prime Minister Netanyahu says the IDF will keep its security zone in southern Lebanon "until Hezbollah and other terror groups are disarmed," directing troops to act against any threat regardless of Hezbollah's rejection of this week's framework agreement.
+    </div>
+
+    <div class="thread">
+
+      <div class="card hebrew">
+        <div class="source-label">Hebrew Bible</div>
+        <div class="verse">"They have healed also the hurt of the daughter of my people slightly, saying, Peace, peace; when there is no peace."</div>
+        <div class="citation">Jeremiah 6:14 (KJV)</div>
+        <div class="why"><span>Why today —</span> spoken against leaders who declared peace prematurely, this verse names the exact gap between a signed framework and a deal that one side already calls void.</div>
+      </div>
+
+      <div class="card nt">
+        <div class="source-label">New Testament</div>
+        <div class="verse">"Let us therefore follow after the things which make for peace, and things wherewith one may edify another."</div>
+        <div class="citation">Romans 14:19 (KJV)</div>
+        <div class="why"><span>Why today —</span> this is a call to active, ongoing pursuit rather than a single signed document, which is exactly what the fragile Lebanon framework still requires to hold.</div>
+      </div>
+
+      <div class="card quran">
+        <div class="source-label">Quran</div>
+        <div class="verse">"And if two parties of believers fight, then make peace between them. But if one of them oppresses the other, then fight against the one who oppresses."</div>
+        <div class="citation">Surah Al-Hujurat 49:9 (Sahih International)</div>
+        <div class="why"><span>Why today —</span> this verse anticipates exactly the situation now unfolding — a peace agreement signed, but one party refusing to honor it and a security force preparing to act if it doesn't hold.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNITED STATES -->
+  <div class="panel" id="panel-us" role="tabpanel" aria-labelledby="tab-us">
+
+    <div class="throughline">
+      <strong>Today's headline — United States</strong>
+      Fallout continues from the Supreme Court's 6–3 ruling that the government can bar asylum seekers from setting foot on US soil — new reporting shows the decision, paired with mass deportations already underway, is now projected to accelerate the country's population decline.
+    </div>
+
+    <div class="thread">
+
+      <div class="card hebrew">
+        <div class="source-label">Hebrew Bible</div>
+        <div class="verse">"The stranger that dwelleth with you shall be unto you as one born among you, and thou shalt love him as thyself; for ye were strangers in the land of Egypt."</div>
+        <div class="citation">Leviticus 19:34 (KJV)</div>
+        <div class="why"><span>Why today —</span> this law is given to a people who were themselves once turned away at a border, and it speaks straight into a ruling about who may set foot on a nation's soil.</div>
+      </div>
+
+      <div class="card nt">
+        <div class="source-label">New Testament</div>
+        <div class="verse">"I was a stranger, and ye took me in... Verily I say unto you, Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me."</div>
+        <div class="citation">Matthew 25:35,40 (KJV)</div>
+        <div class="why"><span>Why today —</span> this teaching ties how a person treats a stranger seeking entry directly to how they treat God, the exact question now closed off by this ruling.</div>
+      </div>
+
+      <div class="card quran">
+        <div class="source-label">Quran</div>
+        <div class="verse">"O you who have believed, be persistently standing firm in justice, witnesses for Allah, even if it be against yourselves or parents and relatives. Whether one is rich or poor, Allah is more worthy of both."</div>
+        <div class="citation">Surah An-Nisa 4:135 (Sahih International)</div>
+        <div class="why"><span>Why today —</span> as the nation's highest court hands down a divided ruling on who may seek asylum, this verse speaks to the demand that justice be applied evenly, whoever stands to gain or lose by it.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EUROPE -->
+  <div class="panel" id="panel-europe" role="tabpanel" aria-labelledby="tab-europe">
+
+    <div class="throughline">
+      <strong>Today's headline — Europe</strong>
+      A record-breaking heatwave continues to grip the continent — the UK, Switzerland, and mainland Spain have each logged their hottest June temperatures on record this week, with red heat alerts still active across France and Spain and "tropical nights" making sleep difficult for millions.
+    </div>
+
+    <div class="thread">
+
+      <div class="card hebrew">
+        <div class="source-label">Hebrew Bible</div>
+        <div class="verse">"For thou hast been a strength to the poor, a strength to the needy in his distress, a refuge from the storm, a shadow from the heat."</div>
+        <div class="citation">Isaiah 25:4 (KJV)</div>
+        <div class="why"><span>Why today —</span> written as a promise of shelter to the most exposed, this verse speaks straight to the elderly and vulnerable now most at risk under record-breaking temperatures.</div>
+      </div>
+
+      <div class="card nt">
+        <div class="source-label">New Testament</div>
+        <div class="verse">"For the sun is no sooner risen with a burning heat, but it withereth the grass... Blessed is the man that endureth temptation."</div>
+        <div class="citation">James 1:11–12 (KJV)</div>
+        <div class="why"><span>Why today —</span> this letter uses scorching heat itself as its central image for hardship, the same heat now wilting crops and breaking temperature records across the continent.</div>
+      </div>
+
+      <div class="card quran">
+        <div class="source-label">Quran</div>
+        <div class="verse">"They will recline therein on adorned couches, [and] not see therein any [burning] sun or [freezing] cold."</div>
+        <div class="citation">Surah Al-Insan 76:13 (Sahih International)</div>
+        <div class="why"><span>Why today —</span> this verse describes relief from extreme weather as among the highest comforts of Paradise, naming the very heat now driving Europe's emergency heat alerts.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>Refresh this in chat any day for new headlines and new verses</footer>
+
+</div>
+
+<script>
+  function showTab(name) {
+    document.getElementById('panel-israel').classList.toggle('active', name === 'israel');
+    document.getElementById('panel-us').classList.toggle('active', name === 'us');
+    document.getElementById('panel-europe').classList.toggle('active', name === 'europe');
+    document.getElementById('tab-israel').classList.toggle('active', name === 'israel');
+    document.getElementById('tab-us').classList.toggle('active', name === 'us');
+    document.getElementById('tab-europe').classList.toggle('active', name === 'europe');
+    document.getElementById('tab-israel').setAttribute('aria-selected', name === 'israel');
+    document.getElementById('tab-us').setAttribute('aria-selected', name === 'us');
+    document.getElementById('tab-europe').setAttribute('aria-selected', name === 'europe');
+  }
+</script>
+</body>
+</html>
